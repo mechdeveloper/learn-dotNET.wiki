@@ -1,7 +1,5 @@
 # ASP.NET Core Web API 101
 
-
-
 On Windows 10 machine 
 
 - Install mongodb community 
@@ -26,3 +24,54 @@ db.recipes.insertMany([{'created':'2021-01-15','description':'Carribbean Rum Pun
 
 db.recipes.find({}).pretty()
 ```
+
+### Add connection details of MongoDatabase to `appsettings.json`
+
+```json
+"MongoDatabase": {
+  "ConnectionString": "mongodb://localhost:27017",
+  "DatabseName": "cookbook",
+  "RecipesCollectionname":  "recipes"
+},
+```
+
+### Add Nuget package `MongoDB.Driver`
+- This is the official MongoDB package
+
+
+
+***
+
+## Validating request payloads [12 of 18] | Beginner's Series to: Web APIs
+
+### Validation Attributes 
+
+Builtin validation attributes in .NET
+
+- Required
+- MaxLength
+- MinLength
+- Phone
+- Email
+- CreditCard
+- Range
+- Compare
+
+We can also create our own custom validation attribute if we want to.
+
+After Validation we need to report back those errors to the client - There's a spec for that
+
+### Problem Details for HTTP APIs
+- RFC 7807
+- common uniformed way to report errors back to the calling client 
+- it's already built-in and implemented inside asp.net core 
+
+To access built-in validation attributes we have to add using statement
+
+```C#
+using System.ComponentModel.DataAnnotations;
+```
+
+Now we can imply these validation attributes to the properties of our recipes record.
+
+
