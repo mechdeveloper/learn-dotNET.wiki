@@ -75,3 +75,36 @@ using System.ComponentModel.DataAnnotations;
 Now we can imply these validation attributes to the properties of our recipes record.
 
 
+## Updating data with JsonPatch [13 of 18] | Beginner's Series to: Web APIs
+
+- PUT / PATCH to update resources 
+- With PUT updates are issued by replacing entire resources
+- With PATCH we can update individual properties inside of a given resource
+- We can implement incremental updates using JSON Patch
+
+### JSON Patch 
+- RFC 6902
+- JSON Patch is a spec that defines how we can issue updates to resources inside of our web APIs
+- Supported Operations
+  - add, remove, replace, move, copy and test
+
+- Libraries for various programming languages 
+  - C#, Go, Scala, Python, etc..
+
+- Support for JSON patch is not enabled by default in ASP.NET Core 
+  - Install nuget packages 
+  - Microsoft.AspNetCore.JsonPatch
+  - Microsoft.AspNetCore.Mvc.NewtonsoftJson
+  - Swashbuckle.AspNetCore.Newtonsoft
+
+- Enable these features on `Startup.cs` file
+  - `ConfigureServices` add `services.AddControllers().AddNewtonsoftJson();`
+  - Also add Newtonsoft support for swagger UI (.AddSwaggerGenNewtonsoftSupport();)
+- Update controller
+
+
+## Handling Errors [14 of 18] | Beginner's Series to: Web APIs
+
+## Documenting APIs with OpenAPI/Swagger [15 of 18] | Beginner's Series to: Web APIs
+
+##  
